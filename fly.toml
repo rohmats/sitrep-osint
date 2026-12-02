@@ -1,21 +1,19 @@
-# fly.toml app configuration file generated for sitrep-osint on 2026-12-02T01:46:44Z
-#
-# See https://docs.fly.io/reference/configuration for information about how to use this file.
-#
+app = "sitrep-osint"
+primary_region = "sin"
 
-app = 'sitrep-osint'
-primary_region = 'sin'
+[env]
+  PORT = "8787"
+  SITREP_TRUST_PROXY = "1"
 
-[build]
 [http_service]
-  internal_port = 8080
+  internal_port = 8787
   force_https = true
-  auto_stop_machines = 'stop'
+  auto_stop_machines = "stop"
   auto_start_machines = true
   min_machines_running = 0
-  processes = ['app']
+  processes = ["app"]
 
 [[vm]]
-  memory = '2gb'
-  cpu_kind = 'shared'
+  cpu_kind = "shared"
   cpus = 1
+  memory = "2gb"
